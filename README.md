@@ -2,7 +2,7 @@
 
 A tiny pixel-art clock for your desktop that shows, at a glance, how your Claude Code sessions are doing: working, waiting on you, or done. It also shows your plan limits and today's tokens.
 
-![Glance as a flat bar](docs/clock-dark.png)
+<img src="docs/demo.gif" width="400" alt="Glance in the Retro theme: a session asks for permission, the panel shows what each session and its subagents are doing, another session finishes, and the clock hides to a dot and comes back">
 
 - **Session status**: `>` working, `!` waiting on you (a permission, a question, a plan to review), `v` done. A short pop-up tells you when a session needs you or finishes.
 - **What it's doing**: a working session shows its current step, such as "Editing src/main.ts" or the command it's running.
@@ -12,6 +12,8 @@ A tiny pixel-art clock for your desktop that shows, at a glance, how your Claude
 - **Stays out of the way**: a compact card or a flat bar, five sizes, any width you drag it to. Hide it to a single dot with **Ctrl+Alt+G** (**Control+Option+G** on a Mac).
 - **Themes**: Mono dark, Mono light, Transparent (just outlined text), Retro and Game Boy.
 - **Update notice**: a pop-up when a new version of Glance is out, and a Download button in the panel.
+
+![Glance as a flat bar](docs/clock-dark.png)
 
 | Transparent theme | Hidden to a dot |
 |---|---|
