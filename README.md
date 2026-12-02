@@ -5,10 +5,13 @@ A tiny pixel-art clock for your desktop that shows, at a glance, how your Claude
 ![Glance as a flat bar](docs/clock-dark.png)
 
 - **Session status**: `>` working, `!` waiting on you (a permission, a question, a plan to review), `v` done. A short pop-up tells you when a session needs you or finishes.
+- **What it's doing**: a working session shows its current step, such as "Editing src/main.ts" or the command it's running.
+- **Subagents**: how many agents each session is running and of which type (Explore ×2, Plan), with a robot icon and the total on the clock. Hover the agents line to see what each one is doing.
 - **Plan limits**: your 5-hour and weekly usage (Pro and Max plans), with reset times.
 - **Tokens**: today's total, and per session.
 - **Stays out of the way**: a compact card or a flat bar, five sizes, any width you drag it to. Hide it to a single dot with **Ctrl+Alt+G** (**Control+Option+G** on a Mac).
 - **Themes**: Mono dark, Mono light, Transparent (just outlined text), Retro and Game Boy.
+- **Update notice**: a pop-up when a new version of Glance is out, and a Download button in the panel.
 
 | Transparent theme | Hidden to a dot |
 |---|---|
@@ -47,7 +50,8 @@ Glance lives in the menu bar, with no Dock icon. To update, quit it from its men
 
 ## What it changes on your computer
 
-- **Connect** adds hooks to `~/.claude/settings.json`, after backing the file up to `settings.json.glance.bak`. Each hook runs `glance hook` (from `glance.exe` on Windows, or inside `Glance.app` on a Mac), which writes a small status file to `~/.glance/sessions/` and exits. **Disconnect** removes only Glance's hooks.
+- **Connect** adds hooks to `~/.claude/settings.json`, after backing the file up to `settings.json.glance.bak`. Each hook runs `glance hook` (from `glance.exe` on Windows, or inside `Glance.app` on a Mac), which writes a small status file to `~/.glance/sessions/`, plus one per running subagent to `~/.glance/agents/`, and exits. A status file holds a short description of the current step (a file name, or a command's description or first line), never file contents. **Disconnect** removes only Glance's hooks.
+  When a new version listens to more Claude Code events (v0.1.5 added `SubagentStart` and `SubagentStop`), Glance adds those hooks itself the next time it starts, if you're connected.
 - **Plan limits** sets Claude Code's `statusLine` to `glance statusline`, which saves your limits to `~/.glance/limits.json` and prints a short line under your prompt. With a status line set, Claude Code hides some footer hints such as "esc to interrupt". Glance never replaces a status line you already have.
   Claude Code's VS Code panel doesn't run status lines, so while Plan limits are on, Glance also asks Anthropic for your usage every 5 minutes (`api.anthropic.com/api/oauth/usage`, the same source as Claude Code's `/usage`). It signs in with Claude Code's own login from `~/.claude/.credentials.json`; the token goes only to `api.anthropic.com` and is never saved or logged.
   On a Mac, Claude Code keeps its login in the Keychain, which Glance doesn't read, so there the limits come only from the status line: they update when you use Claude Code in a terminal, not from the VS Code panel alone.
@@ -55,7 +59,7 @@ Glance lives in the menu bar, with no Dock icon. To update, quit it from its men
 - Tokens are counted by reading Claude Code's transcripts in `~/.claude/projects`; Glance only reads them.
 - Glance's own settings live in `%APPDATA%\com.glance.desktop\` on Windows and `~/Library/Application Support/com.glance.desktop/` on a Mac.
 
-The only internet request Glance makes is that usage check, and only while Plan limits are on. The hooks and status line point at Glance where it was when you connected, so connect again if you move it.
+Glance makes two internet requests: that usage check, only while Plan limits are on, and a check for a new version every 6 hours (`api.github.com/repos/whoisnaisu/glance/releases/latest`, which sends nothing about you). To stop the second one, untick **A new version of Glance is out** in settings. The hooks and status line point at Glance where it was when you connected, so connect again if you move it.
 
 ### Uninstall
 
